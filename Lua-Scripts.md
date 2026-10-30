@@ -28,18 +28,18 @@ create, import and download scripts.
 A script can be installed with a link, the same way a VPM link adds a package:
 
 ```
-urlcheck://script?url=<the script's URL, percent-encoded>
+checkurl://script?url=<the script's URL, percent-encoded>
 ```
 
 For example:
 
 ```
-urlcheck://script?url=https%3A%2F%2Fraw.githubusercontent.com%2FT2PeNBiX99wcoxKv3A4g%2FURLCheck%2Fmaster%2FLua%2Fx-twitter-remove-params.lua
+checkurl://script?url=https%3A%2F%2Fraw.githubusercontent.com%2FT2PeNBiX99wcoxKv3A4g%2FURLCheck%2Fmaster%2FLua%2Fx-twitter-remove-params.lua
 ```
 
 Clicking it downloads the script into the folder and opens the Scripts page. URLCheck registers the
-`urlcheck://` scheme next to `http`/`https`; if the link does nothing, register it from
-**Settings → System integration** first.
+`checkurl://` scheme together with `http`/`https` when you press **Register http/https** in
+**Settings → System integration**; if the link does nothing, press it once.
 
 ## The shape of a script
 
