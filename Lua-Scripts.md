@@ -4,8 +4,8 @@ URLCheck can run small Lua scripts over every URL that comes in. A script can in
 change it, and hand it back — before the inspection popup opens and before anything reaches the
 browser.
 
-This page is the API reference. For ready-made scripts see
-[Lua script examples](Lua-Script-Examples).
+This page explains how scripting works. For every function the sandbox provides, see the
+[API reference](API). For ready-made scripts see [Lua script examples](Lua-Script-Examples).
 
 ## Where scripts live
 
@@ -177,8 +177,8 @@ The log keeps the last 200 lines; the **Clear** button empties it.
 
 Scripts run in a sandbox that can work on text and numbers, and nothing else:
 
-- **Available:** the base library (`pairs`, `ipairs`, `tonumber`, `tostring`, `type`, `select`,
-  `pcall`, `error`, …), `string`, `table`, `math`, the bitwise operators, and `coroutine`.
+- **Available:** the base library ([_G](_G)), [string](string), [table](table), [math](math),
+  [bit32](bit32) and [coroutine](coroutine).
 - **Not available:** `io`, `os`, `debug`, `package`, `require`, `dofile` and `loadfile`. A script
   cannot read files, reach the network or start programs.
 - Each script gets **2 seconds** per URL. A script that runs longer is stopped and treated as an
