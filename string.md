@@ -19,6 +19,7 @@ Patterns are **Lua patterns**, not regular expressions; see the cheat sheet at t
 | `string.match`                  | Extract captures               |
 | `string.rep`                    | Repeat a string                |
 | `string.reverse`                | Reverse a string               |
+| `string.split`                  | Split a string into a list     |
 | `string.sub`                    | Extract a substring            |
 
 Lua 5.2 has no `string.pack`, `string.unpack` or `string.packsize` (those are 5.3+).
@@ -150,6 +151,41 @@ count from the end.
 print(string.sub("hello", 2, 4))  -- ell
 print(string.sub("hello", -3))    -- llo
 ```
+
+## `string.split(s [, sep])`
+
+Splits `s` on the literal string `sep` and returns the parts as a list (a table). Without `sep` —
+or with an empty one — it splits on whitespace and drops empty pieces. The separator is literal;
+use `string.gmatch` when you need a pattern.
+
+```lua
+print(table.concat(("a,b,c"):split(","), "|"))   -- a|b|c
+print(table.concat(("a,,b"):split(","), "|"))    -- a||b
+print(table.concat(("  a  b "):split(), "|"))    -- a|b
+```
+
+## String metatable extensions
+
+URLCheck adds two conveniences on top of the standard string metatable. Everything else — methods
+such as `s:sub(1, 1)` and `s:upper()`, the `..` operator, `#s` — works exactly as before.
+
+**Indexing.** `s[i]` returns the character at position `i`, the same as `string.sub(s, i, i)`.
+Negative positions count from the end, and anything out of range is `nil`:
+
+```lua
+local s = "abc"
+print(s[1], s[3], s[-1], s[4])   -- a   c   c   nil
+```
+
+**`+` concatenation.** `a + b` concatenates when normal arithmetic cannot: `"a" + "b"` is `"ab"`
+and `"a" + 1` is `"a1"`.
+
+```lua
+print("hello" + " " + "world")   -- hello world
+```
+
+One caveat: Lua's string-to-number coercion still wins first, so `"1" + "2"` is `3`, not `"12"`.
+Use `..` (or a non-numeric string) when you really mean concatenation.
 
 ---
 

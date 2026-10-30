@@ -35,6 +35,8 @@ Because the interpreter is Lua 5.2, a few newer things do not exist:
 - `goto` and labels **are** available.
 - `#` (length), `..` (concatenation), `and`/`or`/`not`, `==`/`~=` and the usual control flow work
   as expected.
+- Strings are extended a little: `s[i]` reads one character and `s + t` concatenates as well as
+  `..`. See [string](string).
 
 Everything runs in the sandbox described on [Lua scripts](Lua-Scripts): no file or network access,
 and each script has two seconds per URL.
