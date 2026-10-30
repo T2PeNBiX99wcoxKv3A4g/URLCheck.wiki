@@ -23,6 +23,24 @@ Every `.lua` file in that folder is loaded. You can add, edit, rename or delete 
 editor; the Scripts page refreshes by itself when the folder changes. The page also has buttons to
 create, import and download scripts.
 
+### Sharing a script
+
+A script can be installed with a link, the same way a VPM link adds a package:
+
+```
+urlcheck://script?url=<the script's URL, percent-encoded>
+```
+
+For example:
+
+```
+urlcheck://script?url=https%3A%2F%2Fraw.githubusercontent.com%2FT2PeNBiX99wcoxKv3A4g%2FURLCheck%2Fmaster%2FLua%2Fx-twitter-remove-params.lua
+```
+
+Clicking it downloads the script into the folder and opens the Scripts page. URLCheck registers the
+`urlcheck://` scheme next to `http`/`https`; if the link does nothing, register it from
+**Settings → System integration** first.
+
 ## The shape of a script
 
 A script file is executed once when it is loaded and must **return a function**. That function is
