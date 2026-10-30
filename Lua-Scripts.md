@@ -167,7 +167,8 @@ end
 
 - Values are separated by a tab, like Lua's own `print`.
 - Unlike Lua, tables are **expanded** instead of printing an address:
-  `{ a = 1, b = two, c = { [2] = 3, d = true } }`. A table that contains itself prints as `{...}`,
+  `{ a = 1, b = "two", c = { [2] = 3, d = true } }`. Strings inside a table are quoted and
+  escaped; a table that contains itself prints as `{...}`,
   and nesting stops after six levels.
 - Each line is tagged with the script's file name, so several scripts can share the log.
 
