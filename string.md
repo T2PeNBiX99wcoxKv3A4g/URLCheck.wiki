@@ -3,7 +3,9 @@
 Lua's string library. Every function can also be called as a method on a string, so `s:upper()` is
 the same as `string.upper(s)`.
 
-Patterns are **Lua patterns**, not regular expressions; see the cheat sheet at the bottom.
+`find`, `match`, `gsub` and `gmatch` use **Lua patterns** (cheat sheet at the bottom). The
+`regex*` functions take a **.NET regular expression** instead, which supports alternation,
+repetition counts and the rest of the usual regex syntax.
 
 | Function                        | Purpose                        |
 |---------------------------------|--------------------------------|
@@ -17,6 +19,11 @@ Patterns are **Lua patterns**, not regular expressions; see the cheat sheet at t
 | `string.len`                    | Length in bytes                |
 | `string.lower` / `string.upper` | Change case                    |
 | `string.match`                  | Extract captures               |
+| `string.regexMatch`             | .NET regex match               |
+| `string.regexFind`              | .NET regex find                |
+| `string.regexGsub`              | .NET regex replace             |
+| `string.regexGmatch`            | .NET regex iterator            |
+| `string.regexSplit`             | .NET regex split               |
 | `string.rep`                    | Repeat a string                |
 | `string.reverse`                | Reverse a string               |
 | `string.split`                  | Split a string into a list     |
@@ -186,6 +193,34 @@ print("hello" + " " + "world")   -- hello world
 
 One caveat: Lua's string-to-number coercion still wins first, so `"1" + "2"` is `3`, not `"12"`.
 Use `..` (or a non-numeric string) when you really mean concatenation.
+
+## Regex functions
+
+Lua patterns are limited — no alternation, no `{2,4}` counts. These functions take a **.NET regular
+expression** instead and are otherwise shaped like their Lua counterparts. Write the pattern as a
+normal string (`"\\d+"`) or as a long string (`[[\d+]]`), which avoids the escaping.
+
+| Function | Like | What it does |
+| --- | --- | --- |
+| `string.regexMatch(s, pattern [, init])` | `string.match` | Captures, or the whole match |
+| `string.regexFind(s, pattern [, init])` | `string.find` | Start and end positions, then captures |
+| `string.regexGsub(s, pattern, repl [, n])` | `string.gsub` | Replace matches |
+| `string.regexGmatch(s, pattern)` | `string.gmatch` | Iterator over the matches |
+| `string.regexSplit(s, pattern)` | — | Split into a list |
+
+```lua
+("2026-10-30"):regexMatch("(\\d+)-(\\d+)-(\\d+)")   -- 2026   10   30
+("cat"):regexMatch("^(cat|dog)$")                  -- cat
+("a1b22"):regexGsub("\\d+", "<$0>")                -- a<1>b<22>   2
+("a1b22"):regexGsub("\\d+", { ["1"] = "one" })     -- aoneb22     2
+("a, b ,c"):regexSplit("\\s*,\\s*")                -- { "a", "b", "c" }
+```
+
+- `init` is 1-based and counts from the end when negative, like `string.find`.
+- Replacement strings use .NET syntax: `$0` is the whole match, `$1` a group, `${name}` a named
+  group. A table replacement is looked up by the whole match (or by the first capture).
+- Each pattern gets one second; a pattern that backtracks longer than that is stopped.
+- An invalid pattern raises an error.
 
 ---
 
