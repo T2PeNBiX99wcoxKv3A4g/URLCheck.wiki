@@ -5,21 +5,21 @@ the same as `string.upper(s)`.
 
 Patterns are **Lua patterns**, not regular expressions; see the cheat sheet at the bottom.
 
-| Function | Purpose |
-| --- | --- |
-| `string.byte` | Character codes of a substring |
-| `string.char` | String from character codes |
-| `string.dump` | Not supported (see below) |
-| `string.find` | Find a pattern |
-| `string.format` | Build a formatted string |
-| `string.gmatch` | Iterate over all matches |
-| `string.gsub` | Replace matches |
-| `string.len` | Length in bytes |
-| `string.lower` / `string.upper` | Change case |
-| `string.match` | Extract captures |
-| `string.rep` | Repeat a string |
-| `string.reverse` | Reverse a string |
-| `string.sub` | Extract a substring |
+| Function                        | Purpose                        |
+|---------------------------------|--------------------------------|
+| `string.byte`                   | Character codes of a substring |
+| `string.char`                   | String from character codes    |
+| `string.dump`                   | Not supported (see below)      |
+| `string.find`                   | Find a pattern                 |
+| `string.format`                 | Build a formatted string       |
+| `string.gmatch`                 | Iterate over all matches       |
+| `string.gsub`                   | Replace matches                |
+| `string.len`                    | Length in bytes                |
+| `string.lower` / `string.upper` | Change case                    |
+| `string.match`                  | Extract captures               |
+| `string.rep`                    | Repeat a string                |
+| `string.reverse`                | Reverse a string               |
+| `string.sub`                    | Extract a substring            |
 
 Lua 5.2 has no `string.pack`, `string.unpack` or `string.packsize` (those are 5.3+).
 
@@ -157,25 +157,25 @@ print(string.sub("hello", -3))    -- llo
 
 Patterns look like regular expressions but are simpler. These are the pieces you will use most:
 
-| Pattern | Matches |
-| --- | --- |
-| `.` | Any character |
-| `%a` | A letter |
-| `%d` | A digit |
-| `%s` | A space character |
-| `%w` | A letter or digit |
-| `%l` / `%u` | A lower-case / upper-case letter |
-| `%x` | A hexadecimal digit |
-| `%p` | Punctuation |
-| `%c` | A control character |
-| `%%` | A literal `%` |
-| `[abc]` / `[^abc]` | Any / none of the listed characters |
-| `[a-z]` | A character in the range |
+| Pattern            | Matches                                                      |
+|--------------------|--------------------------------------------------------------|
+| `.`                | Any character                                                |
+| `%a`               | A letter                                                     |
+| `%d`               | A digit                                                      |
+| `%s`               | A space character                                            |
+| `%w`               | A letter or digit                                            |
+| `%l` / `%u`        | A lower-case / upper-case letter                             |
+| `%x`               | A hexadecimal digit                                          |
+| `%p`               | Punctuation                                                  |
+| `%c`               | A control character                                          |
+| `%%`               | A literal `%`                                                |
+| `[abc]` / `[^abc]` | Any / none of the listed characters                          |
+| `[a-z]`            | A character in the range                                     |
 | `*`, `+`, `-`, `?` | Zero or more, one or more, zero or more (shortest), optional |
-| `^`, `$` | Start / end of the subject |
-| `( )` | A capture |
-| `%1` … `%9` | A back-reference to an earlier capture |
-| `%` + magic char | The literal character, for example `%.` or `%-` |
+| `^`, `$`           | Start / end of the subject                                   |
+| `( )`              | A capture                                                    |
+| `%1` … `%9`        | A back-reference to an earlier capture                       |
+| `%` + magic char   | The literal character, for example `%.` or `%-`              |
 
 ```lua
 print(("2026-10-30"):match("(%d+)-(%d+)-(%d+)"))   -- 2026   10   30

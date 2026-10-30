@@ -3,14 +3,14 @@
 Coroutines let a function pause and resume. They are rarely needed in a URL script, but they are
 available and behave like Lua 5.2.
 
-| Function | Purpose |
-| --- | --- |
-| `coroutine.create` | Create a coroutine from a function |
-| `coroutine.resume` | Start or continue it |
-| `coroutine.running` | The running coroutine |
-| `coroutine.status` | Its state |
-| `coroutine.wrap` | Create a coroutine as a plain function |
-| `coroutine.yield` | Pause the current coroutine |
+| Function            | Purpose                                |
+|---------------------|----------------------------------------|
+| `coroutine.create`  | Create a coroutine from a function     |
+| `coroutine.resume`  | Start or continue it                   |
+| `coroutine.running` | The running coroutine                  |
+| `coroutine.status`  | Its state                              |
+| `coroutine.wrap`    | Create a coroutine as a plain function |
+| `coroutine.yield`   | Pause the current coroutine            |
 
 Lua 5.2 has no `coroutine.close` or `coroutine.isyieldable` (those are 5.4).
 

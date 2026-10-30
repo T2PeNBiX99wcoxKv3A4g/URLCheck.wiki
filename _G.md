@@ -6,10 +6,10 @@ The base library is available both as `_G` and directly by name (`type(...)`, `p
 `dofile`, `loadfile` and `require` are **removed** from the sandbox, and `print` is replaced by
 URLCheck's own version (see below).
 
-| Name | Kind |
-| --- | --- |
-| `_G` | table |
-| `_VERSION` | string |
+| Name                                                                                                                                                                                                                   | Kind     |
+|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|
+| `_G`                                                                                                                                                                                                                   | table    |
+| `_VERSION`                                                                                                                                                                                                             | string   |
 | `assert`, `collectgarbage`, `error`, `getmetatable`, `ipairs`, `load`, `next`, `pairs`, `pcall`, `print`, `rawequal`, `rawget`, `rawlen`, `rawset`, `select`, `setmetatable`, `tonumber`, `tostring`, `type`, `xpcall` | function |
 
 ---

@@ -3,13 +3,13 @@
 Helpers for Lua tables. Lua 5.2 has no `table.move` or `table.maxn`; `unpack` lives here (not in
 `_G`).
 
-| Function | Purpose |
-| --- | --- |
-| `table.concat` | Join a list into a string |
-| `table.insert` | Insert a value at a position |
-| `table.pack` | Collect arguments into a table |
-| `table.remove` | Remove a value at a position |
-| `table.sort` | Sort a list in place |
+| Function       | Purpose                                     |
+|----------------|---------------------------------------------|
+| `table.concat` | Join a list into a string                   |
+| `table.insert` | Insert a value at a position                |
+| `table.pack`   | Collect arguments into a table              |
+| `table.remove` | Remove a value at a position                |
+| `table.sort`   | Sort a list in place                        |
 | `table.unpack` | Return a list's elements as multiple values |
 
 ---

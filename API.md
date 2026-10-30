@@ -3,14 +3,14 @@
 URLCheck runs **Lua 5.2**. This section documents every function the sandbox provides, grouped by
 library, so you can look things up the same way you would in the Lua manual.
 
-| Page | What is in it |
-| --- | --- |
-| [_G](_G) | The base library: `assert`, `pairs`, `pcall`, `type`, `print`, … |
-| [table](table) | `table.concat`, `table.insert`, `table.sort`, … |
-| [string](string) | `string.find`, `string.gsub`, `string.format`, Lua patterns, … |
-| [math](math) | `math.floor`, `math.random`, trigonometry, … |
-| [coroutine](coroutine) | `coroutine.create`, `coroutine.wrap`, … |
-| [bit32](bit32) | 32-bit bitwise operations (Lua 5.2 has no bitwise operators). |
+| Page                   | What is in it                                                    |
+|------------------------|------------------------------------------------------------------|
+| [_G](_G)               | The base library: `assert`, `pairs`, `pcall`, `type`, `print`, … |
+| [table](table)         | `table.concat`, `table.insert`, `table.sort`, …                  |
+| [string](string)       | `string.find`, `string.gsub`, `string.format`, Lua patterns, …   |
+| [math](math)           | `math.floor`, `math.random`, trigonometry, …                     |
+| [coroutine](coroutine) | `coroutine.create`, `coroutine.wrap`, …                          |
+| [bit32](bit32)         | 32-bit bitwise operations (Lua 5.2 has no bitwise operators).    |
 
 The reference page [Lua scripts](Lua-Scripts) explains how a script is structured, what the `u`
 table contains and how URL encoding works. [Lua script examples](Lua-Script-Examples) has complete

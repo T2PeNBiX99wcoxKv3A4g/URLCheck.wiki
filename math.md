@@ -2,14 +2,14 @@
 
 Every number in Lua 5.2 is a double, so these functions all work on floating-point values.
 
-| Name | Kind |
-| --- | --- |
-| `math.pi`, `math.huge` | numbers |
-| `math.abs`, `math.ceil`, `math.floor`, `math.fmod`, `math.modf`, `math.max`, `math.min` | rounding and comparison |
-| `math.exp`, `math.log`, `math.pow`, `math.sqrt`, `math.ldexp`, `math.frexp` | powers and logs |
-| `math.deg`, `math.rad` | angles |
-| `math.cos`, `math.sin`, `math.tan`, `math.acos`, `math.asin`, `math.atan`, `math.atan2`, `math.cosh`, `math.sinh`, `math.tanh` | trigonometry |
-| `math.random`, `math.randomseed` | random numbers |
+| Name                                                                                                                           | Kind                    |
+|--------------------------------------------------------------------------------------------------------------------------------|-------------------------|
+| `math.pi`, `math.huge`                                                                                                         | numbers                 |
+| `math.abs`, `math.ceil`, `math.floor`, `math.fmod`, `math.modf`, `math.max`, `math.min`                                        | rounding and comparison |
+| `math.exp`, `math.log`, `math.pow`, `math.sqrt`, `math.ldexp`, `math.frexp`                                                    | powers and logs         |
+| `math.deg`, `math.rad`                                                                                                         | angles                  |
+| `math.cos`, `math.sin`, `math.tan`, `math.acos`, `math.asin`, `math.atan`, `math.atan2`, `math.cosh`, `math.sinh`, `math.tanh` | trigonometry            |
+| `math.random`, `math.randomseed`                                                                                               | random numbers          |
 
 Lua 5.2 has no `math.tointeger`, `math.type`, `math.ult`, `math.maxinteger` or `math.mininteger`
 (those are 5.3+).

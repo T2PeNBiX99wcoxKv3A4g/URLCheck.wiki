@@ -53,16 +53,16 @@ locals and globals you set outside the function stay alive between URLs.
 The function receives one table, usually called `u`. Its URL fields are **URL-decoded**, so scripts
 work with plain text and never have to unescape anything themselves.
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `u.url` | string | The whole URL, percent-decoded. Informational — see below. |
-| `u.scheme` | string | `http` or `https`. |
-| `u.host` | string | The host name, for example `example.com`. |
-| `u.port` | number or `nil` | The explicit port, or `nil` when the URL uses the default one. |
-| `u.path` | string | The path, decoded; always starts with `/`. |
-| `u.fragment` | string or `nil` | The part after `#`, decoded; `nil` when the URL has none. |
-| `u.query` | table | The decoded query parameters, for example `{ q = "hello world", page = "2" }`. Always a table, even when the URL has no query. |
-| `u.app_version` | string | The running URLCheck version. |
+| Field           | Type            | Description                                                                                                                    |
+|-----------------|-----------------|--------------------------------------------------------------------------------------------------------------------------------|
+| `u.url`         | string          | The whole URL, percent-decoded. Informational — see below.                                                                     |
+| `u.scheme`      | string          | `http` or `https`.                                                                                                             |
+| `u.host`        | string          | The host name, for example `example.com`.                                                                                      |
+| `u.port`        | number or `nil` | The explicit port, or `nil` when the URL uses the default one.                                                                 |
+| `u.path`        | string          | The path, decoded; always starts with `/`.                                                                                     |
+| `u.fragment`    | string or `nil` | The part after `#`, decoded; `nil` when the URL has none.                                                                      |
+| `u.query`       | table           | The decoded query parameters, for example `{ q = "hello world", page = "2" }`. Always a table, even when the URL has no query. |
+| `u.app_version` | string          | The running URLCheck version.                                                                                                  |
 
 For a URL like
 
@@ -107,11 +107,11 @@ u.query = {}                     -- same thing, with an empty table
 
 The return value decides what happens to the URL:
 
-| Return value | Effect |
-| --- | --- |
-| `u` | The URL is rebuilt from `u.scheme`, `u.host`, `u.port`, `u.path`, `u.query` and `u.fragment`. |
-| a URL string, for example `"https://example.com/"` | The URL is replaced by that string. |
-| `nil` (or nothing) | The URL is left exactly as it was. |
+| Return value                                       | Effect                                                                                        |
+|----------------------------------------------------|-----------------------------------------------------------------------------------------------|
+| `u`                                                | The URL is rebuilt from `u.scheme`, `u.host`, `u.port`, `u.path`, `u.query` and `u.fragment`. |
+| a URL string, for example `"https://example.com/"` | The URL is replaced by that string.                                                           |
+| `nil` (or nothing)                                 | The URL is left exactly as it was.                                                            |
 
 ```lua
 return function(u)

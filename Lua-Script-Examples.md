@@ -4,8 +4,8 @@ Every example is a complete script file: save it as `something.lua` in the `scri
 Scripts page shows where that is) and it starts working with the next URL. See
 [Lua scripts](Lua-Scripts) for the API reference.
 
-Scripts run in file-name order, so a numeric prefix is an easy way to control it
-(`01-strip-tracking.lua`, `02-force-https.lua`, …).
+Scripts run in file-name order, so a numeric prefix is an easy way to control it (`01-strip-tracking.lua`,
+`02-force-https.lua`, …).
 
 ## Strip tracking parameters
 

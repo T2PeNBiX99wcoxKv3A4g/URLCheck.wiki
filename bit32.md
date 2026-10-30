@@ -4,18 +4,18 @@ Lua 5.2 has no bitwise operators (`&`, `|`, `~`, `<<`, `>>` are 5.3+). Use this 
 functions work on **32-bit unsigned integers**: arguments are converted to that range, and results
 are numbers between `0` and `4294967295`.
 
-| Function | Purpose |
-| --- | --- |
-| `bit32.band` | Bitwise AND |
-| `bit32.bor` | Bitwise OR |
-| `bit32.bxor` | Bitwise XOR |
-| `bit32.bnot` | Bitwise NOT |
-| `bit32.btest` | True when an AND is non-zero |
-| `bit32.lshift` / `bit32.rshift` | Logical shifts |
-| `bit32.arshift` | Arithmetic shift |
-| `bit32.lrotate` / `bit32.rrotate` | Rotations |
-| `bit32.extract` | Read a bit field |
-| `bit32.replace` | Write a bit field |
+| Function                          | Purpose                      |
+|-----------------------------------|------------------------------|
+| `bit32.band`                      | Bitwise AND                  |
+| `bit32.bor`                       | Bitwise OR                   |
+| `bit32.bxor`                      | Bitwise XOR                  |
+| `bit32.bnot`                      | Bitwise NOT                  |
+| `bit32.btest`                     | True when an AND is non-zero |
+| `bit32.lshift` / `bit32.rshift`   | Logical shifts               |
+| `bit32.arshift`                   | Arithmetic shift             |
+| `bit32.lrotate` / `bit32.rrotate` | Rotations                    |
+| `bit32.extract`                   | Read a bit field             |
+| `bit32.replace`                   | Write a bit field            |
 
 ---
 
@@ -90,8 +90,7 @@ print(bit32.rrotate(1, 1))            -- 2147483648
 
 ## `bit32.extract(n, field [, width])`
 
-Returns the bits of `n` starting at bit `field` (0 is the least significant bit), `width` bits wide
-(default `1`).
+Returns the bits of `n` starting at bit `field` (0 is the least significant bit), `width` bits wide (default `1`).
 
 ```lua
 print(bit32.extract(0xFF, 4, 4))      -- 15
