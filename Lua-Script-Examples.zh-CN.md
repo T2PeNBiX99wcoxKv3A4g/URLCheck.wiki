@@ -2,7 +2,7 @@
 
 每个示例都是一个完整的脚本文件：把它保存为 `scripts` 文件夹中的 `something.lua`（
 脚本页面会显示该文件夹的位置），它就会对下一个 URL 生效。API 参考见
-[Lua 脚本](Lua-Scripts)。
+[Lua 脚本](Lua-Scripts.zh-CN)。
 
 脚本按文件名顺序运行，因此用数字前缀是控制顺序的简便方法（`01-strip-tracking.lua`、
 `02-force-https.lua` 等）。

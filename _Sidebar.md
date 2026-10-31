@@ -14,3 +14,10 @@
 - [math](math)
 - [coroutine](coroutine)
 - [bit32](bit32)
+
+**Languages**
+
+- [English](Home)
+- [日本語](Home.ja)
+- [简体中文](Home.zh-CN)
+- [繁體中文](Home.zh-TW)
